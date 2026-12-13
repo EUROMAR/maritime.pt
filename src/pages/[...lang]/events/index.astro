@@ -34,7 +34,7 @@ const url = (id: string) => localize(`/events/${id}/`, lang);
       <div class="grid-3" style="margin-top:20px">
         {past.map((e) => (
           <a class="card" href={url(e.id)}>
-            <div class="thumb" style={e.data.heroImage ? '' : 'background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;font-size:1.6rem;font-weight:700;letter-spacing:0;text-transform:none'}>
+            <div class="thumb" style={e.data.heroImage ? '' : 'background:linear-gradient(135deg,var(--green-dark),var(--green));color:var(--on-dark);font-family:var(--font-display);font-size:1.8rem;font-weight:500'}>
               {e.data.heroImage ? <img src={e.data.heroImage} alt="" loading="lazy" /> : tr(e.data, 'shortTitle', lang)}
             </div>
             <div class="body">
