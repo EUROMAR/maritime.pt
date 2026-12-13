@@ -104,6 +104,7 @@ const facts = latest ? [
     const vh = innerHeight;
     const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.6)));
     v.style.setProperty('--p', p.toFixed(4));
+    v.style.setProperty('--voy-w', `${v.querySelector<HTMLElement>('.voy-track')?.clientWidth ?? 0}px`);
     // A stop lights up once the ship reaches it (works for the desktop and phone layouts).
     const w = v.clientWidth || 1;
     const marks = v.querySelectorAll('.voy-track i');

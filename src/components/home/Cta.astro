@@ -1,5 +1,6 @@
 ---
 import Buttons from './Buttons.astro';
+import HairlineShip from '../HairlineShip.astro';
 import { href } from '../../links';
 import { langOf } from '../../i18n';
 const { s } = Astro.props;
@@ -12,12 +13,15 @@ const note = s.note ?? {};
         {s.eyebrow && <span class="eyebrow">{s.eyebrow}</span>}
         {s.title && <h2>{s.title}</h2>}
         {s.text && <p>{s.text}</p>}
-      </div>
-      <div class="cta-actions">
-        <Buttons buttons={s.buttons} as="fragment" />
+        <div class="cta-actions">
+          <Buttons buttons={s.buttons} as="fragment" />
+        </div>
         {(note.text || note.linkLabel) && (
           <div class="cta-note">{note.text}{note.text && note.linkLabel ? ' ' : ''}{note.linkLabel && <a href={href(note.link, '/', langOf(Astro.url))}>{note.linkLabel}</a>}</div>
         )}
+      </div>
+      <div class="cta-figure">
+        <HairlineShip readout={false} label={langOf(Astro.url) === 'pt' ? 'Desenho de um navio porta-contentores; ao passar o cursor, os porões enchem-se de contentores.' : 'Line drawing of a container ship; hovering a bay loads it with containers.'} />
       </div>
     </div>
   </div>
