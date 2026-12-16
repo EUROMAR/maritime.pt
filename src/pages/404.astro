@@ -9,7 +9,7 @@ const v = (['en', 'pt'] as const).map((lang) => ({ lang, h: headersData(lang).no
   {v.map(({ lang, h, T, pre }) => (
     <div data-nf={lang} hidden={lang === 'pt'}>
       <PageHero eyebrow={h.eyebrow} title={h.title} intro={h.intro} />
-      <section><div class="wrap ctas"><a class="btn btn-green" href={`${pre}/`}>{T.backHome}</a><a class="btn btn-ghost" style="color:var(--green)" href={`${pre}/news/`}>{T.latestNews}</a></div></section>
+      <section><div class="wrap ctas"><a class="btn btn-green" href={`${pre}/`}>{T.backHome}</a><a class="btn btn-ghost" href={`${pre}/news/`}>{T.latestNews}</a></div></section>
     </div>
   ))}
 </Base>

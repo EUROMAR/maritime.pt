@@ -12,10 +12,7 @@ const prefix = typeof s.affiliationPrefix === 'string' ? s.affiliationPrefix.tri
     {s.eyebrow && <span class="eyebrow">{s.eyebrow}</span>}
     {s.title && <h2>{s.title}</h2>}
     {s.showLogos !== false && (logos.length > 0 ? (
-      <div class="marquee" role="region" aria-label={s.title || 'Members'}>
-        <div class="marquee-track">{logos.map((m) => <div class="logo-box"><img src={m.logo} alt={m.name} loading="lazy" /></div>)}</div>
-        <div class="marquee-track" aria-hidden="true">{logos.map((m) => <div class="logo-box"><img src={m.logo} alt="" loading="lazy" /></div>)}</div>
-      </div>
+      <div class="logos">{logos.map((m) => <div class="logo-box"><img src={m.logo} alt={m.name} loading="lazy" /></div>)}</div>
     ) : (
       <div class="logos">{Array.from({ length: 6 }).map(() => <div class="logo-box">{T.memberLogo}</div>)}</div>
     ))}

@@ -37,8 +37,8 @@ const note = d.language === 'PT' && lang === 'en' ? T.inPortuguese : d.language 
           </div>
         </>
       )}
-      {event && <p style="margin-top:36px">{T.relatedEvent} <a style="color:var(--green);font-weight:600" href={localize(`/events/${event.id}/`, lang)}>{tr(event.data, 'shortTitle', lang)}</a></p>}
-      <p style="margin-top:40px"><a href={localize('/news/', lang)} class="btn btn-ghost" style="color:var(--green)">{T.allNews}</a></p>
+      {event && <p style="margin-top:36px">{T.relatedEvent} <a class="text-link" href={localize(`/events/${event.id}/`, lang)}>{tr(event.data, 'shortTitle', lang)}</a></p>}
+      <p style="margin-top:40px"><a href={localize('/news/', lang)} class="btn btn-ghost">{T.allNews}</a></p>
     </div>
   </section>
 </Base>

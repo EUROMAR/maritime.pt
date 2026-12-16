@@ -23,7 +23,7 @@ npm run build    # output in /dist
 | Listing page headers (news, events…) | `src/data/headers.json` |
 | Contacts, member logos, small texts, analytics | `src/data/site.json` |
 | News, events, board, text pages | `src/content/` |
-| Design | `src/styles/global.css` |
+| Design | `src/styles/global.css` (rules in `DESIGN.md`) |
 | Redirects | `public/_redirects` |
 | Content check before each build | `scripts/check-content.mjs` |
 | Photo resizing during the build | `integrations/optimize-images.mjs` |

@@ -70,7 +70,6 @@ const facts = latest ? [
         <a class="ev-media" href={url(latest.id)} tabindex="-1" aria-hidden="true">
           {d.heroImage ? (
             <>
-              <img class="ev-bg" src={d.heroImage} alt="" loading="lazy" />
               <img class="ev-img" src={d.heroImage} alt={d.heroImageAlt ?? ''} loading="lazy" />
             </>
           ) : <span class="ev-mark">{tr(latest.data, 'shortTitle', lang)}</span>}
