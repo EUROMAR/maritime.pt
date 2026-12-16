@@ -50,7 +50,7 @@ const tabs = [
       {bodyPt ? <div class="prose" set:html={bodyPt} /> : <div class="prose"><Content /></div>}
       <div class="ctas" style="margin-top:20px">
         {d.registrationUrl && <a class="btn btn-primary" href={d.registrationUrl} target="_blank" rel="noopener">{T.register}</a>}
-        {d.externalUrl && <a class="btn btn-ghost" style="color:var(--green)" href={d.externalUrl} target="_blank" rel="noopener">{T.eventWebsite}</a>}
+        {d.externalUrl && <a class="btn btn-ghost" href={d.externalUrl} target="_blank" rel="noopener">{T.eventWebsite}</a>}
       </div>
       {d.documents.length > 0 && <div style="margin-top:28px"><FileList files={d.documents} /></div>}
       {d.partners.length > 0 && (
@@ -127,7 +127,7 @@ const tabs = [
       {d.gallery.length > 0 ? (
         <div class="gallery">{d.gallery.map((g) => <a href={g.image} target="_blank" rel="noopener"><img src={g.image} alt={g.caption ?? ''} loading="lazy" /></a>)}</div>
       ) : <div class="empty">{T.photosSoon}</div>}
-      {d.fullAlbumUrl && <p style="margin-top:20px"><a class="btn btn-ghost" style="color:var(--green)" href={d.fullAlbumUrl} target="_blank" rel="noopener">{T.fullAlbum}</a></p>}
+      {d.fullAlbumUrl && <p style="margin-top:20px"><a class="btn btn-ghost" href={d.fullAlbumUrl} target="_blank" rel="noopener">{T.fullAlbum}</a></p>}
     </div>
   </section>
 

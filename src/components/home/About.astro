@@ -17,8 +17,8 @@ const objectives = (s.objectives ?? []).filter((o: any) => o?.title || o?.text);
     </div>
     {objectives.length > 0 && (
       <div class="aims">
-        {objectives.map(({ title: t, text: d }: any, i: number) => (
-          <div class="aim"><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></div>
+        {objectives.map(({ title: t, text: d }: any) => (
+          <div class="aim"><h3>{t}</h3><p>{d}</p></div>
         ))}
       </div>
     )}

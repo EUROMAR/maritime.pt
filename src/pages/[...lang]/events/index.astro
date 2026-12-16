@@ -24,7 +24,7 @@ const url = (id: string) => localize(`/events/${id}/`, lang);
       {upcoming.length ? (
         <div class="grid-3" style="margin-top:20px">{upcoming.map((e) => <a class="card" href={url(e.id)}><div class="body"><div class="meta"><span class="tag">{e.data.series}</span></div><h3>{tr(e.data, 'title', lang)}</h3><p>{dateRange(e.data.startDate, e.data.endDate, lang)} · {tr(e.data, 'location', lang)}</p><span class="more">{T.details}</span></div></a>)}</div>
       ) : (
-        <div class="empty" style="margin-top:20px">{T.noUpcoming} <a href={localize('/contact/', lang)} style="color:var(--green)">{T.contactUs}</a> {T.keptInformed}</div>
+        <div class="empty" style="margin-top:20px">{T.noUpcoming} <a href={localize('/contact/', lang)} class="text-link">{T.contactUs}</a> {T.keptInformed}</div>
       )}
     </div>
   </section>
@@ -34,7 +34,7 @@ const url = (id: string) => localize(`/events/${id}/`, lang);
       <div class="grid-3" style="margin-top:20px">
         {past.map((e) => (
           <a class="card" href={url(e.id)}>
-            <div class="thumb" style={e.data.heroImage ? '' : 'background:linear-gradient(135deg,var(--green-dark),var(--green));color:var(--on-dark);font-family:var(--font-display);font-size:1.8rem;font-weight:500'}>
+            <div class="thumb" style={e.data.heroImage ? '' : 'background:var(--green-dark);color:var(--on-dark);font-family:var(--font-display);font-size:1.8rem;font-weight:400'}>
               {e.data.heroImage ? <img src={e.data.heroImage} alt="" loading="lazy" /> : tr(e.data, 'shortTitle', lang)}
             </div>
             <div class="body">

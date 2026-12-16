@@ -13,7 +13,7 @@ const lang = langOf(Astro.url);
 {list.length > 0 && (
   <Tag {...(as === 'fragment' ? {} : { class: cls, style })}>
     {list.map((b) => (
-      <a href={href(b.link, '/', lang)} class={classes[b.style ?? 'outline'] ?? classes.outline} style={light && (b.style ?? 'outline') === 'outline' ? 'color:var(--green)' : undefined}>{b.label}</a>
+      <a href={href(b.link, '/', lang)} class={classes[b.style ?? 'outline'] ?? classes.outline} >{b.label}</a>
     ))}
   </Tag>
 )}
