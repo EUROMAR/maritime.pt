@@ -7,17 +7,17 @@ colors:
   green: "#0E5A2E"          # brand green: chrome accents, link underlines, hover states
   green-dark: "#08391D"     # dark bands: inner-page heroes, membership panel
   green-darker: "#0B2416"   # home hero, footer
-  green-50: "#EEF4EF"       # row hover tint
+  green-50: "#EEF4F1"       # row hover tint
   red: "#A91B1F"            # primary action only, plus the flag stripe
   red-dark: "#8C1519"       # primary action pressed / hover
-  ink: "#14201A"            # headlines, body, rules that open a block
+  ink: "#142019"            # headlines, body, rules that open a block
   muted: "#55645B"          # secondary text, meta
-  line: "#DFE5E0"           # hairlines between rows
+  line: "#DFE5E2"           # hairlines between rows
   bg: "#FBFAF6"             # page (chart paper)
-  bg-alt: "#F3F4EF"         # alternating band
+  bg-alt: "#F4F3EE"         # alternating band
   surface: "#FFFFFD"        # form fields, embedded forms
   on-dark: "#F7F5EE"        # text on green bands
-  on-dark-muted: "#C3D0C6"  # secondary text on green bands
+  on-dark-muted: "#C3D0C8"  # secondary text on green bands
 
 typography:
   display:   { fontFamily: "Source Serif 4 Variable, Georgia, serif", fontWeight: 300, fontSize: "clamp(42px, 5.2vw, 74px)", lineHeight: 1.04 }
@@ -61,12 +61,17 @@ The home hero is the dot-matrix world map with animated shipping lanes running t
 - **Neutrals carry the page.** Use `ink` for headlines and body and `muted` for meta and secondary text. Use `line` for hairlines between rows, and an `ink` rule to open a block such as a card, a fact or a list.
 - **Green** fills the dark bands and marks interaction: link underlines, hover colour, the timeline progress, list bullets.
 - **Red** is spent only on the primary button and the flag stripe. Never use it for labels, tags, dates, roles or bullets.
-- No gradients on surfaces, no glows, no coloured shadows. The only gradient allowed is the two-colour hard stop that draws the flag stripe.
+- All greens and green-greys share one hue (145°). A new shade changes lightness or saturation only.
+- No gradients on surfaces, no glows, no coloured shadows. Two exceptions: the two-colour hard stop that draws the flag stripe, and fades to transparent (hero scrim, map edges, tab bar). Fades use several eased stops, never a plain two-stop ramp.
+- Never signal something by colour alone. The next event is also named in words ("Next event · In 9 months").
+- Overlapping see-through shapes are drawn solid and faded together as one group.
 
 ## Typography
 
 - **Headlines** are set in Source Serif 4. The display size is weight 300, section heads are 400, item titles are 400. The bigger the type, the lighter it gets.
-- **Interface and body text** are set in Inter at **400 and 600 only**.
+- **Interface and body text** are set in Inter at **400 and 600**. Small text on the green bands uses **500**, because light text on dark looks thinner.
+- Nothing is smaller than 14px, and the light 300 weight is only for serif type of 28px or more.
+- Opening quote marks in titles hang in the margin (`hang()` in `src/lib.ts`).
 - Labels are sentence case, never uppercase or letter-spaced. A section label is `label` in `ink`, preceded by the flag-stripe mark.
 - Numbers use `tabular-nums`. Hero statistics use the serif display at weight 300.
 - No italic for emphasis. No glued arrows ("Read more →").
@@ -76,7 +81,9 @@ The home hero is the dot-matrix world map with animated shipping lanes running t
 - The container is capped at 1180px with 32px gutters (20px on phones). On wide screens the margins grow; the measure does not.
 - Sections are separated by 120px, and backgrounds alternate between `bg` and `bg-alt`.
 - **Blocks open with a rule, not a box.** News items, board members, facts, affiliations and contact details each start with a 1px `ink` rule and sit on the page surface. Rows inside a block are separated by `line` hairlines.
-- Grids use `minmax(0, 1fr)` tracks and 24px gaps.
+- Grids use `minmax(0, 1fr)` tracks and 24px gaps. Columns are halves, thirds, quarters or sixths of the container, so sections share the same left edges.
+- Reading columns (`.narrow`) are 756px wide and start on the same left edge as the page heading.
+- Nothing scrolls sideways except the event tab bar. Full-height elements use `svh`, not `vh`.
 
 ## Shape and depth
 
@@ -94,6 +101,11 @@ The home hero is the dot-matrix world map with animated shipping lanes running t
 - **Member logos:** a hairline grid of borderless cells. Logos are greyscale at rest and turn to full colour on hover.
 - **Featured event:** the event's poster or name on a flat green panel beside the details, framed by an ink rule above and a hairline below. It has no shadow or blurred background.
 - **Membership panel:** a flat `green-dark` panel with the flag stripe on its left edge and the Hairline container-ship drawing on the right (hidden under 960px).
+
+- **Buttons in general:** labels stay on one line, so keep them under about 28 characters. On phones, buttons that don't fit side by side stack.
+- **Focus ring:** always visible, 2px, following the element's own corners. Inside a clipping container it is drawn inwards.
+- **Row highlight:** the hover background reaches 12px past the text on both sides.
+- **Share image:** `public/images/og-en.png` and `og-pt.png` (1200×630) are used unless the page has its own photo at least 600px wide.
 
 ## Motion
 
@@ -117,7 +129,7 @@ The home hero is the dot-matrix world map with animated shipping lanes running t
 
 **Don't**
 - Don't round buttons or cards, and don't put boxes inside boxes.
-- Don't add drop shadows, gradients, glows or blurred backgrounds.
+- Don't add drop shadows, surface gradients, glows or blurred backgrounds.
 - Don't use red for anything except the primary action and the flag stripe.
 - Don't number lists of aims or objectives ("01, 02, 03").
 - Don't use uppercase letter-spaced labels or emoji.

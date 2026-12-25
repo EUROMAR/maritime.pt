@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Countdown from '../../../components/Countdown.astro';
 import PageHero from '../../../components/PageHero.astro';
 import PersonCard from '../../../components/PersonCard.astro';
 import FileList from '../../../components/FileList.astro';
@@ -43,7 +44,7 @@ const tabs = [
   <section id="overview">
     <div class="wrap narrow">
       <div class="facts">
-        <div class="fact"><b>{T.dates}</b>{dateRange(d.startDate, d.endDate, lang)}</div>
+        <div class="fact"><b>{T.dates}</b>{dateRange(d.startDate, d.endDate, lang)}{d.startDate > new Date() && <Countdown date={d.startDate} />}</div>
         <div class="fact"><b>{T.location}</b>{location}</div>
         <div class="fact"><b>{T.edition}</b>{tr(d, 'edition', lang) ?? d.series}</div>
       </div>

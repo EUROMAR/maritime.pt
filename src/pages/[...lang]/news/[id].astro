@@ -25,7 +25,7 @@ const note = d.language === 'PT' && lang === 'en' ? T.inPortuguese : d.language 
   </PageHero>
   <section>
     <div class="wrap narrow">
-      {d.image && <img src={d.image} alt={d.imageAlt ?? ''} style="border-radius:14px;margin-bottom:28px" />}
+      {d.image && <img src={d.image} alt={d.imageAlt ?? ''} style="margin-bottom:28px" />}
       {d.summary && <p class="lead" style="margin-bottom:24px">{d.summary}</p>}
       <div class="prose"><Content /></div>
       {d.documents.length > 0 && (<><h3 style="margin:36px 0 14px">{T.documents}</h3><FileList files={d.documents} /></>)}

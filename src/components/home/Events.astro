@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { dateRange } from '../../lib';
+import Countdown from '../Countdown.astro';
 import { langOf, locale, localize, t, tr } from '../../i18n';
 const lang = langOf(Astro.url);
 const T = t(lang);
@@ -77,6 +78,7 @@ const facts = latest ? [
         </a>
         <div class="ev-body">
           <span class="pill">{isUpcoming ? label(s.upcomingLabel, T.nextEvent) : label(s.latestLabel, T.latestEdition)}</span>
+          {isUpcoming && <Countdown date={d.startDate} />}
           <h3><a href={url(latest.id)}>{tr(d, 'title', lang)}</a></h3>
           <p class="when">{dateRange(d.startDate, d.endDate, lang)} · {tr(d, 'location', lang)}</p>
           {tr(d, 'edition', lang) && <p class="edition">{tr(d, 'edition', lang)}</p>}

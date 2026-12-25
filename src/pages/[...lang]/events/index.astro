@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
+import Countdown from '../../../components/Countdown.astro';
 import { getCollection } from 'astro:content';
 import { dateRange } from '../../../lib';
 import { headersData, langPaths, localize, t, tr, type Lang } from '../../../i18n';
@@ -22,7 +23,7 @@ const url = (id: string) => localize(`/events/${id}/`, lang);
     <div class="wrap">
       <h2>{T.upcoming}</h2>
       {upcoming.length ? (
-        <div class="grid-3" style="margin-top:20px">{upcoming.map((e) => <a class="card" href={url(e.id)}><div class="body"><div class="meta"><span class="tag">{e.data.series}</span></div><h3>{tr(e.data, 'title', lang)}</h3><p>{dateRange(e.data.startDate, e.data.endDate, lang)} · {tr(e.data, 'location', lang)}</p><span class="more">{T.details}</span></div></a>)}</div>
+        <div class="grid-3" style="margin-top:20px">{upcoming.map((e) => <a class="card" href={url(e.id)}><div class="body"><div class="meta"><span class="tag">{e.data.series}</span><Countdown date={e.data.startDate} /></div><h3>{tr(e.data, 'title', lang)}</h3><p>{dateRange(e.data.startDate, e.data.endDate, lang)} · {tr(e.data, 'location', lang)}</p><span class="more">{T.details}</span></div></a>)}</div>
       ) : (
         <div class="empty" style="margin-top:20px">{T.noUpcoming} <a href={localize('/contact/', lang)} class="text-link">{T.contactUs}</a> {T.keptInformed}</div>
       )}
