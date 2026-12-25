@@ -39,7 +39,7 @@ const facts = latest ? [
       {timeline.length > 1 && (
         <div class="voy" aria-label={T.timeline}>
           <div class="voy-track">
-            {timeline.map((e, i) => <i class={keep(e, i) ? undefined : 'mid'} style={`left:${(i / timeline.length) * 100}%`}></i>)}
+            {timeline.map((e, i) => <i class={keep(e, i) ? undefined : 'mid'} style={`left:calc((100% + 24px) * ${i / timeline.length})`}></i>)}
             <svg class="voy-ship" viewBox="0 0 48 30" aria-hidden="true">
               <path d="M2 19h44l-4.5 8.5H7.5Z" fill="currentColor" />
               <path d="M4 9h6v9H4zM5.5 5.5h2.5V9H5.5z" fill="currentColor" />

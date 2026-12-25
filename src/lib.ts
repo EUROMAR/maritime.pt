@@ -15,6 +15,13 @@ export const dateRange = (start: Date, end?: Date, lang: Lang = 'en') => {
     : `${fmtDate(start, { day: 'numeric', month: 'long' }, lang)} – ${fmtDate(end, LONG, lang)}`;
 };
 
+/** Opening quote mark of a title → class and width, so the mark hangs in the margin (see `.hang`). */
+const QUOTES: Record<string, string> = { '"': '.37em', '“': '.4em', '«': '.53em' };
+export const hang = (title: string) => {
+  const w = QUOTES[title.trim()[0]];
+  return w ? { class: 'hang', style: `--q:${w}` } : {};
+};
+
 export const initials = (name: string) => {
   const parts = name.replace(/^(Dr\.|Vice-Admiral)\s+/, '').split(/\s+/).filter(Boolean);
   return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();

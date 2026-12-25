@@ -1,5 +1,6 @@
 ---
 interface Props { eyebrow?: string; title: string; intro?: string; crumbs?: { href: string; label: string }[] }
+import { hang } from '../lib';
 import { langOf, localize, t } from '../i18n';
 const { eyebrow, title, intro, crumbs = [] } = Astro.props;
 const lang = langOf(Astro.url);
@@ -10,7 +11,7 @@ const lang = langOf(Astro.url);
       <div class="crumbs"><a href={localize('/', lang)}>{t(lang).home}</a>{crumbs.map((c) => <> / <a href={c.href}>{c.label}</a></>)}</div>
     )}
     {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <h1>{title}</h1>
+    <h1 {...hang(title)}>{title}</h1>
     {intro && <p>{intro}</p>}
     <slot />
   </div>
