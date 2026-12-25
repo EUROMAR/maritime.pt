@@ -19,7 +19,7 @@ const event = d.event ? await getEntry('events', d.event) : undefined;
 // Say when the article is in the other language than the page.
 const note = d.language === 'PT' && lang === 'en' ? T.inPortuguese : d.language === 'EN' && lang === 'pt' ? T.inEnglish : '';
 ---
-<Base title={d.title} description={d.summary} image={d.image}>
+<Base title={d.title} description={d.summary} image={d.image} imageAlt={d.imageAlt}>
   <PageHero eyebrow={fmtLong(d.date, lang)} title={d.title} crumbs={[{ href: localize('/news/', lang), label: T.news }]}>
     {d.source && <p style="margin-top:6px">{T.source} {d.source}{note}</p>}
   </PageHero>

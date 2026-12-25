@@ -36,7 +36,7 @@ const tabs = [
   ['press', T.press, news.length > 0],
 ].filter((t) => t[2]) as [string, string, boolean][];
 ---
-<Base title={tr(d, 'shortTitle', lang)} description={summary} image={d.heroImage}>
+<Base title={tr(d, 'shortTitle', lang)} description={summary} image={d.heroImage} imageAlt={d.heroImageAlt}>
   <PageHero eyebrow={d.series} title={title} intro={summary} crumbs={[{ href: localize('/events/', lang), label: T.events }]} />
   <nav class="subnav" aria-label={T.eventSections}><div class="wrap">{tabs.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</div></nav>
 

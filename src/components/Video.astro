@@ -12,7 +12,7 @@ else if (vm) embed = `https://player.vimeo.com/video/${vm[1]}?autoplay=1&dnt=1`;
 ---
 <div class="video">
   {embed ? (
-    <button class="video-ph" data-src={embed} aria-label={`${T.playVideo} ${title}`}>▶&nbsp; {title}<br /><small style="opacity:.7">{T.externalVideo}</small></button>
+    <button class="video-ph" data-src={embed} aria-label={`${T.playVideo} ${title}`}>▶&nbsp; {title}<br /><small>{T.externalVideo}</small></button>
   ) : (
     <a class="video-ph" href={url} target="_blank" rel="noopener">▶&nbsp; {title}</a>
   )}
