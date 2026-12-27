@@ -18,7 +18,7 @@ const button = nav.header?.button;
       {links.map((l) => (
         <a href={l.href} aria-current={l.href !== home && path.startsWith(l.href.split('#')[0]) ? 'page' : undefined}>{l.label}</a>
       ))}
-      {button?.show !== false && button?.label && <a href={href(button.link, '/', lang)} class="btn btn-primary btn-sm">{button.label}</a>}
+      {button?.show !== false && button?.label && <a href={href(button.link, '/', lang)} class="btn btn-ghost btn-sm">{button.label}</a>}
       <span class="lang" role="group" aria-label={T.langLabel}>
         <a href={switchPath(Astro.url, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
         <a href={switchPath(Astro.url, 'pt')} hreflang="pt-PT" lang="pt-PT" aria-current={lang === 'pt' ? 'true' : undefined}>PT</a>
@@ -41,5 +41,5 @@ const button = nav.header?.button;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m?.classList.contains('open')) { setOpen(false); b?.focus(); } });
   document.addEventListener('click', (e) => { if (m?.classList.contains('open') && !m.contains(e.target as Node) && !b?.contains(e.target as Node)) setOpen(false); });
   // Rotating a tablet to landscape shows the full menu again
-  matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  matchMedia('(min-width: 1180px)').addEventListener('change', (e) => e.matches && setOpen(false));
 </script>

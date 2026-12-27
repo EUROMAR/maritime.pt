@@ -17,5 +17,7 @@ Maritime Portugal welcomes shipowners, ship managers and all companies and profe
 
 ## How to apply
 
-Fill in our online application form and the association will get in touch.
+1. Fill in the application form below.
+2. The association reviews your application.
+3. We get in touch with you about the next steps.
 

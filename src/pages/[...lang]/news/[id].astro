@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
+import NewsCard from '../../../components/NewsCard.astro';
 import FileList from '../../../components/FileList.astro';
 import { getCollection, getEntry, render } from 'astro:content';
 import { fmtLong } from '../../../lib';
@@ -16,6 +17,11 @@ const { item } = Astro.props;
 const d = item.data;
 const { Content } = await render(item);
 const event = d.event ? await getEntry('events', d.event) : undefined;
+// More to read: same event first, then same language, then closest in time.
+const score = (n: typeof item) => (d.event && n.data.event === d.event ? 2 : 0) + (n.data.language === d.language ? 1 : 0);
+const gap = (n: typeof item) => Math.abs(n.data.date.valueOf() - d.date.valueOf());
+const related = (await getCollection('news', (n) => !n.data.draft && n.id !== item.id))
+  .sort((a, b) => score(b) - score(a) || gap(a) - gap(b)).slice(0, 3);
 // Say when the article is in the other language than the page.
 const note = d.language === 'PT' && lang === 'en' ? T.inPortuguese : d.language === 'EN' && lang === 'pt' ? T.inEnglish : '';
 ---
@@ -38,6 +44,11 @@ const note = d.language === 'PT' && lang === 'en' ? T.inPortuguese : d.language 
         </>
       )}
       {event && <p style="margin-top:36px">{T.relatedEvent} <a class="text-link" href={localize(`/events/${event.id}/`, lang)}>{tr(event.data, 'shortTitle', lang)}</a></p>}
+    </div>
+  </section>
+  <section class="section-alt">
+    <div class="wrap">
+      {related.length > 0 && <><h2>{T.moreNews}</h2><div class="grid-3">{related.map((n) => <NewsCard item={n} />)}</div></>}
       <p style="margin-top:40px"><a href={localize('/news/', lang)} class="btn btn-ghost">{T.allNews}</a></p>
     </div>
   </section>

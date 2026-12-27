@@ -10,7 +10,7 @@
         {
           "label": "Become a member",
           "link": {
-            "page": "/membership/"
+            "page": "/membership/#apply"
           },
           "style": "red"
         },
@@ -50,14 +50,6 @@
             "page": "/about/"
           },
           "style": "green"
-        },
-        {
-          "label": "Become a member",
-          "link": {
-            "page": "custom",
-            "url": "https://forms.cloud.microsoft/e/66Lr3S4E1P"
-          },
-          "style": "red"
         }
       ],
       "objectives": [
@@ -140,8 +132,7 @@
         {
           "label": "Apply for membership",
           "link": {
-            "page": "custom",
-            "url": "https://forms.cloud.microsoft/e/66Lr3S4E1P"
+            "page": "/membership/#apply"
           },
           "style": "red"
         },

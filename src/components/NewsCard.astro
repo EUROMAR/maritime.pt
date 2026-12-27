@@ -7,7 +7,7 @@ interface Props { item: CollectionEntry<'news'> }
 const { item } = Astro.props;
 const d = item.data;
 ---
-<a class="card" href={localize(`/news/${item.id}/`, lang)}>
+<a class="card" data-lang={d.language} data-source={d.source} href={localize(`/news/${item.id}/`, lang)}>
   {d.image && <div class="thumb"><img src={d.image} alt={d.imageAlt ?? ''} loading="lazy" /></div>}
   <div class="body">
     <div class="meta"><span>{fmtDate(d.date, undefined, lang)}</span>{d.source && <span>{d.source}</span>}{d.language !== (lang === 'pt' ? 'PT' : 'EN') && <span>{d.language}</span>}</div>

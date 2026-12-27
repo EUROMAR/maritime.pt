@@ -10,9 +10,12 @@ const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
 if (yt) embed = `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1`;
 else if (vm) embed = `https://player.vimeo.com/video/${vm[1]}?autoplay=1&dnt=1`;
 ---
-<div class="video">
+<div class="video embed">
   {embed ? (
-    <button class="video-ph" data-src={embed} aria-label={`${T.playVideo} ${title}`}>▶&nbsp; {title}<br /><small>{T.externalVideo}</small></button>
+    <>
+    <p class="loading" role="status" hidden>{T.videoLoading}</p>
+    <button class="video-ph" data-src={embed} data-title={title} aria-label={`${T.playVideo} ${title}`}>▶&nbsp; {title}<br /><small>{T.externalVideo}</small></button>
+    </>
   ) : (
     <a class="video-ph" href={url} target="_blank" rel="noopener">▶&nbsp; {title}</a>
   )}
@@ -24,7 +27,12 @@ else if (vm) embed = `https://player.vimeo.com/video/${vm[1]}?autoplay=1&dnt=1`;
       f.src = b.dataset.src!;
       f.allow = 'autoplay; fullscreen; picture-in-picture';
       f.allowFullscreen = true;
+      const box = b.parentElement!;
+      box.querySelector<HTMLElement>('.loading')!.hidden = false;
+      f.title = b.dataset.title ?? '';
+      f.addEventListener('load', () => box.classList.add('loaded'), { once: true });
       b.replaceWith(f);
+      f.focus();
     }, { once: true }),
   );
 </script>

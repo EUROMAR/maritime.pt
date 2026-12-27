@@ -17,4 +17,6 @@ A Maritime Portugal acolhe armadores, gestores de navios e todas as empresas e p
 
 ## Como aderir
 
-Preencha o nosso formulário de candidatura online e a associação entrará em contacto consigo.
+1. Preencha o formulário de candidatura abaixo.
+2. A associação analisa a sua candidatura.
+3. Entramos em contacto consigo sobre os próximos passos.

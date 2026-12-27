@@ -32,14 +32,20 @@ const tabs = [
   ['conference', T.conference, d.conference.length > 0],
   ['speakers', T.speakers, d.speakers.length > 0],
   ['presentations', T.presentations, d.presentations.length > 0],
-  ['gallery', T.photos, true],
-  ['video', T.video, true],
+  ['gallery', T.photos, d.gallery.length > 0 || !!d.fullAlbumUrl],
+  ['video', T.video, d.videos.length > 0],
   ['press', T.press, news.length > 0],
 ].filter((t) => t[2]) as [string, string, boolean][];
+// Backgrounds alternate over the sections that are actually shown.
+const bg = (id: string) => (tabs.findIndex(([x]) => x === id) % 2 ? 'section-alt' : undefined);
+// Past editions end with a way on to the next one.
+const now = new Date();
+const next = d.startDate > now ? undefined
+  : (await getCollection('events', (e) => !e.data.draft && e.data.startDate > now)).sort((a, b) => a.data.startDate.valueOf() - b.data.startDate.valueOf())[0];
 ---
 <Base title={tr(d, 'shortTitle', lang)} description={summary} image={d.heroImage} imageAlt={d.heroImageAlt}>
   <PageHero eyebrow={d.series} title={title} intro={summary} crumbs={[{ href: localize('/events/', lang), label: T.events }]} />
-  <nav class="subnav" aria-label={T.eventSections}><div class="wrap">{tabs.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</div></nav>
+  {tabs.length > 1 && <nav class="subnav" aria-label={T.eventSections}><div class="wrap">{tabs.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</div></nav>}
 
   <section id="overview">
     <div class="wrap narrow">
@@ -68,7 +74,7 @@ const tabs = [
   </section>
 
   {d.programme.length > 0 && (
-    <section id="programme" class="section-alt">
+    <section id="programme" class={bg('programme')}>
       <div class="wrap narrow">
         <h2>{T.programme}</h2>
         <div class="programme">
@@ -83,7 +89,7 @@ const tabs = [
   )}
 
   {d.conference.length > 0 && (
-    <section id="conference">
+    <section id="conference" class={bg('conference')}>
       <div class="wrap narrow">
         <h2>{T.conferenceAgenda}</h2>
         <div class="programme">
@@ -106,7 +112,7 @@ const tabs = [
   )}
 
   {d.speakers.length > 0 && (
-    <section id="speakers" class="section-alt">
+    <section id="speakers" class={bg('speakers')}>
       <div class="wrap">
         <h2>{T.speakers}</h2>
         <div class="grid-4" style="margin-top:24px">
@@ -117,31 +123,71 @@ const tabs = [
   )}
 
   {d.presentations.length > 0 && (
-    <section id="presentations">
+    <section id="presentations" class={bg('presentations')}>
       <div class="wrap narrow"><h2>{T.presentations}</h2><FileList files={d.presentations} /></div>
     </section>
   )}
 
-  <section id="gallery" class="section-alt">
+  {(d.gallery.length > 0 || d.fullAlbumUrl) && (
+  <section id="gallery" class={bg('gallery')}>
     <div class="wrap">
       <h2>{T.photos}</h2>
-      {d.gallery.length > 0 ? (
+      {d.gallery.length > 0 && (
         <div class="gallery">{d.gallery.map((g) => <a href={g.image} target="_blank" rel="noopener"><img src={g.image} alt={g.caption ?? ''} loading="lazy" /></a>)}</div>
-      ) : <div class="empty">{T.photosSoon}</div>}
+      )}
       {d.fullAlbumUrl && <p style="margin-top:20px"><a class="btn btn-ghost" href={d.fullAlbumUrl} target="_blank" rel="noopener">{T.fullAlbum}</a></p>}
     </div>
   </section>
+  )}
 
-  <section id="video">
+  {(d.videos.length > 0) && (
+  <section id="video" class={bg('video')}>
     <div class="wrap narrow">
       <h2>{T.video}</h2>
-      {d.videos.length > 0 ? d.videos.map((v) => <Video title={v.title} url={v.url} />) : <div class="empty">{T.videoSoon}</div>}
+      {d.videos.map((v) => <Video title={v.title} url={v.url} />)}
     </div>
   </section>
+  )}
 
   {news.length > 0 && (
-    <section id="press" class="section-alt">
+    <section id="press" class={bg('press')}>
       <div class="wrap"><h2>{T.inThePress}</h2><div class="grid-3" style="margin-top:20px">{news.slice(0, 9).map((n) => <NewsCard item={n} />)}</div></div>
     </section>
   )}
+
+  {next && (
+    <section class={tabs.length % 2 ? 'section-alt' : undefined}>
+      <div class="wrap narrow next-event">
+        <span class="eyebrow">{T.nextEvent}</span>
+        <h2>{tr(next.data, 'title', lang)}</h2>
+        <p class="lead">{dateRange(next.data.startDate, next.data.endDate, lang)} · {tr(next.data, 'location', lang)}</p>
+        <p style="margin-top:24px"><a class="btn btn-ghost" href={localize(`/events/${next.id}/`, lang)}>{T.explore} {tr(next.data, 'shortTitle', lang)}</a></p>
+      </div>
+    </section>
+  )}
 </Base>
+<script>
+  // Marks the tab of the section being read.
+  const bar = document.querySelector<HTMLElement>('.subnav .wrap');
+  if (bar) {
+    const tabs = [...bar.querySelectorAll<HTMLAnchorElement>('a')];
+    const sections = tabs.map((a) => document.getElementById(a.hash.slice(1))!);
+    let current = -1;
+    const update = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let i = 0;
+      sections.forEach((s, n) => { if (s.getBoundingClientRect().top <= 180) i = n; });
+      if (atEnd && sections[sections.length - 1].getBoundingClientRect().top < innerHeight) i = sections.length - 1;
+      if (i === current) return;
+      current = i;
+      tabs.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      // Keep the marked tab in view on phones (sideways only, the page itself never moves).
+      bar.scrollLeft = tabs[i].offsetLeft - bar.clientWidth / 3;
+    };
+    let ticking = false;
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    update();
+  }
+</script>

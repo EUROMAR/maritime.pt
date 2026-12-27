@@ -3,32 +3,88 @@ import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import NewsCard from '../../../components/NewsCard.astro';
 import { getCollection } from 'astro:content';
-import { headersData, langPaths, type Lang } from '../../../i18n';
+import { headersData, langPaths, t, type Lang } from '../../../i18n';
 
 export function getStaticPaths() { return langPaths(); }
 const lang: Lang = Astro.params.lang === 'pt' ? 'pt' : 'en';
+const T = t(lang);
 const h = headersData(lang).news ?? {};
 
 const items = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const years = [...new Set(items.map((n) => n.data.date.getUTCFullYear()))];
+const sources = [...new Set(items.map((n) => n.data.source).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, lang));
+const count = (n: number) => `${n} ${n === 1 ? T.articleOne : T.articleMany}`;
 ---
 <Base title={h.seoTitle} description={h.seoDescription || undefined}>
   <PageHero eyebrow={h.eyebrow} title={h.title} intro={h.intro} />
   <section>
     <div class="wrap">
-      <div class="chips" style="margin-bottom:32px">
-        {years.map((y) => <a class="chip" href={`#y${y}`}>{y}</a>)}
-      </div>
-      {years.map((y) => (
-        <div id={`y${y}`} style="margin-bottom:48px">
-          <h2 style="font-size:1.4rem">{y}</h2>
-          <div class="grid-3">
-            {items.filter((n) => n.data.date.getUTCFullYear() === y).map((n) => (
-              <NewsCard item={n} />
-            ))}
-          </div>
-        </div>
-      ))}
+      <form class="filters" id="filters" hidden>
+        <label>{T.filterLanguage}<select name="lang"><option value="">{T.filterAll}</option><option value="EN">{T.langEN}</option><option value="PT">{T.langPT}</option></select></label>
+        <label>{T.filterSource}<select name="source"><option value="">{T.filterAll}</option>{sources.map((s) => <option>{s}</option>)}</select></label>
+        <p class="muted" role="status" id="found" data-one={T.articleOne} data-many={T.articleMany} data-none={T.noArticles}>{count(items.length)}</p>
+        <button type="reset" class="clear" hidden>{T.clearFilters}</button>
+      </form>
+      {/* The latest year is open; older years open on request. */}
+      {years.map((y, i) => {
+        const list = items.filter((n) => n.data.date.getUTCFullYear() === y);
+        return (
+          <details class="year" id={`y${y}`} open={i === 0}>
+            <summary><h2>{y}</h2><span class="muted">{count(list.length)}</span></summary>
+            <div class="grid-3">{list.map((n) => <NewsCard item={n} />)}</div>
+          </details>
+        );
+      })}
     </div>
   </section>
 </Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const found = document.getElementById('found')!;
+  const clear = form.querySelector<HTMLButtonElement>('.clear')!;
+  const [language, source] = ['lang', 'source'].map((n) => form.elements.namedItem(n) as HTMLSelectElement);
+  const years = [...document.querySelectorAll<HTMLDetailsElement>('.year')];
+  const text = (n: number) => (n ? `${n} ${n === 1 ? found.dataset.one : found.dataset.many}` : found.dataset.none!);
+
+  const apply = () => {
+    const active = !!(language.value || source.value);
+    let total = 0;
+    years.forEach((y, i) => {
+      let shown = 0;
+      y.querySelectorAll<HTMLElement>('.card').forEach((c) => {
+        const ok = (!language.value || c.dataset.lang === language.value) && (!source.value || c.dataset.source === source.value);
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      y.hidden = !shown;
+      y.open = active ? shown > 0 : i === 0;
+      if (shown) y.querySelector('summary span')!.textContent = text(shown);
+      total += shown;
+    });
+    found.textContent = text(total);
+    clear.hidden = !active;
+    // Kept in the address, so going back from an article returns to the same list.
+    const q = new URLSearchParams();
+    if (language.value) q.set('lang', language.value);
+    if (source.value) q.set('source', source.value);
+    history.replaceState(null, '', `${location.pathname}${active ? `?${q}` : ''}${location.hash}`);
+  };
+  // Links such as /news/#y2020 open that year.
+  const openHash = () => {
+    const y = years.find((d) => `#${d.id}` === location.hash);
+    if (y && !y.hidden) { y.open = true; y.scrollIntoView(); }
+  };
+
+  const q = new URLSearchParams(location.search);
+  language.value = q.get('lang') ?? '';
+  source.value = q.get('source') ?? '';
+  // An unknown value in the address leaves nothing selected: fall back to "All".
+  [language, source].forEach((s) => { if (s.selectedIndex < 0) s.value = ''; });
+  form.hidden = false;
+  if (language.value || source.value) apply();
+  openHash();
+  form.addEventListener('change', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', () => setTimeout(() => { apply(); language.focus(); }));
+  addEventListener('hashchange', openHash);
+</script>

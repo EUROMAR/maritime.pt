@@ -39,7 +39,7 @@
       }
     ],
     "button": {
-      "show": false,
+      "show": true,
       "label": "Tornar-se associado",
       "link": {
         "page": "/membership/#apply"
@@ -101,8 +101,7 @@
           {
             "label": "Tornar-se associado",
             "link": {
-              "page": "custom",
-              "url": "https://forms.cloud.microsoft/e/66Lr3S4E1P"
+              "page": "/membership/#apply"
             }
           },
           {

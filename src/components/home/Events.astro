@@ -27,7 +27,7 @@ const d = latest?.data;
 const facts = latest ? [
   d.conference.length > 0 && `${label(s.programmeLabel, T.conferenceProgramme)}${d.speakers.length ? ` & ${d.speakers.length} ${label(s.speakersLabel, T.speakersWord)}` : ''}`,
   d.presentations.length > 0 && label(s.presentationsLabel, T.presentationsAvailable),
-  label(s.galleryLabel, ''),
+  (d.gallery.length > 0 || d.fullAlbumUrl || d.videos.length > 0) && label(s.galleryLabel, ''),
 ].filter(Boolean) : [];
 ---
 
@@ -85,9 +85,9 @@ const facts = latest ? [
           <p class="sum">{tr(d, 'summary', lang)}</p>
           {facts.length > 0 && <ul>{facts.map((f) => <li>{f}</li>)}</ul>}
           <div class="ctas">
-            <a href={url(latest.id)} class="btn btn-primary">{label(s.buttonLabel, T.explore)} {tr(d, 'shortTitle', lang)}</a>
+            <a href={url(latest.id)} class="btn btn-ghost">{label(s.buttonLabel, T.explore)} {tr(d, 'shortTitle', lang)}</a>
             {isUpcoming && d.registrationUrl && <a href={d.registrationUrl} class="btn btn-ghost">{T.register}</a>}
-            <a href={localize('/events/', lang)} class="btn btn-ghost">{T.allEvents}</a>
+            <a href={localize('/events/', lang)} class="text-link">{T.allEvents}</a>
           </div>
         </div>
       </article>

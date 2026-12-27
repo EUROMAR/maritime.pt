@@ -66,6 +66,7 @@ for (const [col, rule] of Object.entries(RULES)) {
     const who = `${rule.label} "${data[rule.name] || path.basename(file)}" (${rel(file)})`;
     for (const k of rule.required) if (empty(data[k])) errors.push(`${who}: "${k}" is empty – please fill it in.`);
     for (const k of rule.dates) if (!empty(data[k]) && Number.isNaN(new Date(data[k]).valueOf())) errors.push(`${who}: "${k}" is not a valid date (${data[k]}).`);
+    if (!empty(data.startDate) && !empty(data.endDate) && new Date(data.endDate) < new Date(data.startDate)) warnings.push(`${who}: the end date is before the start date – only the start date is shown until this is corrected.`);
     for (const [k, allowed] of Object.entries(rule.enums)) if (!empty(data[k]) && !allowed.includes(data[k])) errors.push(`${who}: "${k}" must be one of: ${allowed.join(', ')} (it is "${data[k]}").`);
     for (const p of rule.files) for (const v of valuesAt(data, p)) if (!fileExists(v)) warnings.push(`${who}: file not found – ${v}`);
     for (const [k, target] of Object.entries(rule.softRefs ?? {})) if (!empty(data[k]) && !ids[target].has(slugOf(data[k]))) warnings.push(`${who}: its Governance section was deleted – this person is not shown until you pick another section.`);

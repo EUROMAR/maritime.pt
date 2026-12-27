@@ -49,7 +49,7 @@ The full token list lives in `src/styles/global.css` under `:root`. Use those va
 The site is an institution, not a product. It should feel like a printed annual report or a nautical chart: calm, flat, exact. The page surface is warm chart paper (`bg`). Text is near-black ink. The brand green appears in the dark bands (hero, inner page headers, membership panel, footer) and in small accents such as link underlines and hover states.
 
 Red appears in two places only:
-- the **primary button** (one per screen, usually "Become a member");
+- the **primary button** (one per screen, only for joining the association or registering for an event);
 - the **flag stripe**, a green bar and a red bar taken from the logo.
 
 The stripe is the site's signature. It runs along the bottom of every dark hero, along the top of the footer and down the left edge of the membership panel, and it appears as a small mark in front of section labels.
@@ -60,7 +60,7 @@ The home hero is the dot-matrix world map with animated shipping lanes running t
 
 - **Neutrals carry the page.** Use `ink` for headlines and body and `muted` for meta and secondary text. Use `line` for hairlines between rows, and an `ink` rule to open a block such as a card, a fact or a list.
 - **Green** fills the dark bands and marks interaction: link underlines, hover colour, the timeline progress, list bullets.
-- **Red** is spent only on the primary button and the flag stripe. Never use it for labels, tags, dates, roles or bullets.
+- **Red** is spent only on the primary button and the flag stripe. On the home page that is the hero and the closing membership panel; every other button there, the header one included, is an outline. Never use it for labels, tags, dates, roles or bullets.
 - All greens and green-greys share one hue (145°). A new shade changes lightness or saturation only.
 - No gradients on surfaces, no glows, no coloured shadows. Two exceptions: the two-colour hard stop that draws the flag stripe, and fades to transparent (hero scrim, map edges, tab bar). Fades use several eased stops, never a plain two-stop ramp.
 - Never signal something by colour alone. The next event is also named in words ("Next event · In 9 months").
@@ -106,6 +106,18 @@ The home hero is the dot-matrix world map with animated shipping lanes running t
 - **Focus ring:** always visible, 2px, following the element's own corners. Inside a clipping container it is drawn inwards.
 - **Row highlight:** the hover background reaches 12px past the text on both sides.
 - **Share image:** `public/images/og-en.png` and `og-pt.png` (1200×630) are used unless the page has its own photo at least 600px wide.
+
+## Usability rules
+
+- **Tap targets** are at least 44px high (links inside running text excepted). The language toggle looks smaller but its tap area is 44px.
+- **One way to join:** every "Become a member" button leads to `/membership/#apply`, never straight to the external form.
+- **No empty sections:** a block without content is not shown, and neither is its tab. Do not write "coming soon".
+- **Long lists open on request:** News shows the latest year; older years are closed with their article count. Language and source filters are kept in the address.
+- **Show where people are:** the event tab bar marks the section being read.
+- **Answer every tap:** links and buttons have a pressed state, and embedded forms and videos say they are loading.
+- **No dead ends:** articles end with related news, past events with the next one.
+- **People on phones:** the portrait sits beside the name.
+- The full header menu needs 1180px; below that it folds behind the menu button.
 
 ## Motion
 

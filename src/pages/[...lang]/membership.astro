@@ -48,7 +48,10 @@ const embedHeight = Number(embedRaw.match(/height\s*=\s*["']?(\d+)/i)?.[1]) || N
       {applyText && <p class="muted" style="margin-bottom:24px;font-size:1.1rem">{applyText}</p>}
       {embedSrc ? (
         <>
-          <iframe class="apply-form" src={embedSrc} title={tr(m, 'applyLabel', lang) || T.apply} style={`height:${embedHeight}px`} loading="lazy" allowfullscreen></iframe>
+          <div class="embed">
+            <p class="loading" role="status">{T.formLoading}</p>
+            <iframe class="apply-form" src={embedSrc} title={tr(m, 'applyLabel', lang) || T.apply} style={`height:${embedHeight}px`} loading="lazy" allowfullscreen onload="this.parentElement.classList.add('loaded')"></iframe>
+          </div>
           {external && <p class="muted" style="margin-top:14px;font-size:.9rem">{T.formTrouble} <a href={applyUrl} target="_blank" rel="noopener" class="text-link">{T.formOpen}</a></p>}
         </>
       ) : (

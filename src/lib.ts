@@ -8,7 +8,8 @@ const LONG: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 
 export const fmtLong = (d: Date, lang: Lang = 'en') => fmtDate(d, LONG, lang);
 
 export const dateRange = (start: Date, end?: Date, lang: Lang = 'en') => {
-  if (!end) return fmtDate(start, LONG, lang);
+  // An end date before the start is a typing mistake: show the start only.
+  if (!end || end <= start) return fmtDate(start, LONG, lang);
   const sameMonth = start.getUTCMonth() === end.getUTCMonth() && start.getUTCFullYear() === end.getUTCFullYear();
   return sameMonth
     ? `${start.getUTCDate()}–${fmtDate(end, LONG, lang)}`
