@@ -7,39 +7,74 @@ const T = t(lang);
 const nav = navData(lang);
 const path = Astro.url.pathname;
 const home = localize('/', lang);
-const links = (nav.header?.links ?? []).filter((l: any) => l?.label).map((l: any) => ({ href: href(l.link, '/', lang), label: l.label }));
+const links: { href: string; label: string }[] = (nav.header?.links ?? []).filter((l: any) => l?.label).map((l: any) => ({ href: href(l.link, '/', lang), label: l.label }));
 const button = nav.header?.button;
+const isCurrent = (l: { href: string }) => (l.href !== home && path.startsWith(l.href.split('#')[0]) ? 'page' : undefined);
+const langs = [{ code: 'en', tag: 'en', label: 'EN' }, { code: 'pt', tag: 'pt-PT', label: 'PT' }] as const;
 ---
 <header class="site-header">
   <div class="wrap nav">
     <a href={home} class="logo" aria-label={T.home}><Logo /></a>
-    <button class="burger" aria-label={T.openMenu} data-open={T.openMenu} data-close={T.closeMenu} aria-expanded="false" id="burger"><span></span><span></span><span></span></button>
-    <nav class="menu" id="menu" aria-label={T.mainMenu}>
-      {links.map((l) => (
-        <a href={l.href} aria-current={l.href !== home && path.startsWith(l.href.split('#')[0]) ? 'page' : undefined}>{l.label}</a>
-      ))}
+    <button class="burger" type="button" aria-label={T.openMenu} aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer" id="burger"><span></span><span></span><span></span></button>
+    <nav class="menu" aria-label={T.mainMenu}>
+      {links.map((l) => <a href={l.href} aria-current={isCurrent(l)}>{l.label}</a>)}
       {button?.show !== false && button?.label && <a href={href(button.link, '/', lang)} class="btn btn-ghost btn-sm">{button.label}</a>}
       <span class="lang" role="group" aria-label={T.langLabel}>
-        <a href={switchPath(Astro.url, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
-        <a href={switchPath(Astro.url, 'pt')} hreflang="pt-PT" lang="pt-PT" aria-current={lang === 'pt' ? 'true' : undefined}>PT</a>
+        {langs.map((x) => <a href={switchPath(Astro.url, x.code)} hreflang={x.tag} lang={x.tag} aria-current={lang === x.code ? 'true' : undefined}>{x.label}</a>)}
       </span>
     </nav>
   </div>
 </header>
+{/* Phones and tablets: the layered drawer. A modal dialog, so the page behind it cannot be reached or read out while it is open */}
+<dialog class="drawer" id="drawer" aria-label={T.mainMenu}>
+  <div class="drawer-scrim" data-close></div>
+  <div class="drawer-layer drawer-back"></div>
+  <div class="drawer-layer drawer-mid"></div>
+  <div class="drawer-layer drawer-panel">
+    <button class="drawer-close" type="button" autofocus aria-label={T.closeMenu} data-close>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20" /></svg>
+    </button>
+    <nav class="drawer-links" aria-label={T.mainMenu}>
+      {links.map((l, i) => <a href={l.href} aria-current={isCurrent(l)} class="drawer-item" style={`--i:${i}`}>{l.label}</a>)}
+    </nav>
+    {button?.show !== false && button?.label && <a href={href(button.link, '/', lang)} class="btn btn-ghost drawer-item" style={`--i:${links.length}`}>{button.label}</a>}
+    <div class="drawer-lang drawer-item" role="group" aria-label={T.langLabel} style={`--i:${links.length + 1}`}>
+      {langs.map((x) => <a href={switchPath(Astro.url, x.code)} hreflang={x.tag} lang={x.tag} aria-current={lang === x.code ? 'true' : undefined}>{x.label}</a>)}
+    </div>
+  </div>
+</dialog>
 <script>
-  const b = document.getElementById('burger');
-  const m = document.getElementById('menu');
-  const setOpen = (open: boolean) => {
-    m?.classList.toggle('open', open);
-    document.body.classList.toggle('menu-open', open);
-    b?.setAttribute('aria-expanded', String(open));
-    b?.setAttribute('aria-label', (open ? b.dataset.close : b.dataset.open) ?? '');
-  };
-  b?.addEventListener('click', () => setOpen(!m?.classList.contains('open')));
-  // Close after choosing a link (also for links to a section on the same page)
-  m?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m?.classList.contains('open')) { setOpen(false); b?.focus(); } });
-  document.addEventListener('click', (e) => { if (m?.classList.contains('open') && !m.contains(e.target as Node) && !b?.contains(e.target as Node)) setOpen(false); });
-  // Rotating a tablet to landscape shows the full menu again
-  matchMedia('(min-width: 1180px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  const burger = document.getElementById('burger');
+  const drawer = document.getElementById('drawer') as HTMLDialogElement | null;
+  if (burger && drawer) {
+    let timer = 0;
+    const open = () => {
+      clearTimeout(timer);
+      if (!drawer.open) drawer.showModal();
+      drawer.getBoundingClientRect(); // start the slide from the closed position
+      drawer.classList.add('open');
+      document.documentElement.classList.add('menu-open');
+      burger.setAttribute('aria-expanded', 'true');
+    };
+    const close = (slide = true) => {
+      clearTimeout(timer);
+      drawer.classList.remove('open');
+      // The panels slide out before the dialog itself closes
+      if (slide && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setTimeout(() => drawer.close(), 420);
+      else drawer.close();
+    };
+    burger.addEventListener('click', open);
+    drawer.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => close()));
+    // Close at once after choosing a link (also for links to a section on the same page)
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => close(false)));
+    drawer.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    drawer.addEventListener('close', () => {
+      clearTimeout(timer);
+      drawer.classList.remove('open');
+      document.documentElement.classList.remove('menu-open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+    // Rotating a tablet to landscape shows the full menu again
+    matchMedia('(min-width: 1180px)').addEventListener('change', (e) => e.matches && drawer.open && close(false));
+  }
 </script>

@@ -8,7 +8,7 @@
 /* ===== Tokens ===== */
 :root{
   /* Brand ramp (from the Maritime Portugal logo) */
-  --green:#0E5A2E; --green-dark:#08391D; --green-darker:#0B2416; --green-50:#EEF4F1;
+  --green:#0E5A2E; --green-dark:#08391D; --green-darker:#0B2416; --green-50:#EEF4F1; --green-200:#C5D9CC; --green-400:#5E9073;
   --red:#A91B1F; --red-dark:#8C1519;
   /* Neutrals, tinted toward chart paper */
   --ink:#142019; --muted:#55645B; --faint:#7C8A82; --line:#DFE5E2; --line-strong:#C6D1CB;
@@ -102,9 +102,32 @@ section{padding:var(--section-gap) 0}
 .menu .lang a:not(.btn)[aria-current="true"]{color:var(--on-dark);background:var(--green)}
 .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;color:var(--ink)}
 .burger span{display:block;width:24px;height:2px;background:currentColor;margin:4px 0;transition:transform var(--dur-med) var(--ease),opacity var(--dur-fast) var(--ease)}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ===== Layered drawer (phones and tablets) ===== */
+.drawer{--panel:min(72vw,400px);--strip:clamp(22px,6.5vw,34px);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:none;color:var(--on-dark);overflow:hidden}
+.drawer::backdrop{background:none}
+.drawer-scrim{position:absolute;inset:0;background:rgb(var(--scrim) / .45);opacity:0;transition:opacity .4s var(--ease)}
+.drawer-layer{position:absolute;top:0;bottom:0;right:0;transform:translateX(100%);transition:transform .4s var(--ease)}
+.drawer-back{width:calc(var(--panel) + 2 * var(--strip));background:var(--green-200)}
+.drawer-mid{width:calc(var(--panel) + var(--strip));background:var(--green-400)}
+.drawer-panel{width:var(--panel);background:var(--green-dark);display:flex;flex-direction:column;padding:0 28px 28px;overflow-y:auto;overscroll-behavior:contain}
+.drawer-item{opacity:0;transform:translateX(28px);transition:opacity var(--dur-fast) var(--ease),transform .4s var(--ease)}
+.drawer.open .drawer-scrim{opacity:1}
+.drawer.open .drawer-layer{transform:none;transition-duration:var(--dur-slow)}
+.drawer.open .drawer-mid{transition-delay:.08s}
+.drawer.open .drawer-panel{transition-delay:.16s}
+.drawer.open .drawer-item{opacity:1;transform:none;transition-duration:.45s;transition-delay:calc(.3s + var(--i) * .06s)}
+.drawer-close{flex:none;align-self:flex-end;display:grid;place-items:center;width:44px;height:44px;margin:16px -10px 0 0;background:none;border:0;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.drawer-links{display:flex;flex-direction:column;margin:auto 0;padding:12px 0}
+.drawer-links a{font:400 clamp(1.6rem,7.6vw,2.1rem)/1.15 var(--font-display);letter-spacing:-.02em;padding:11px 0;text-decoration:underline transparent 1.5px;text-underline-offset:7px}
+.drawer-links a:hover,.drawer-links a:active,.drawer-links a[aria-current="page"]{text-decoration-color:currentColor}
+.drawer .btn{flex:none;min-height:44px;margin-bottom:20px;color:var(--on-dark)}
+.drawer .btn:hover{background:var(--hover-tint-dark)}
+.drawer-lang{display:flex;gap:8px;font-size:.875rem;font-weight:600}
+.drawer-lang a{display:grid;place-items:center;min-width:52px;min-height:44px;border:1px solid var(--on-dark-line);border-radius:var(--radius-inner)}
+.drawer-lang a[aria-current="true"]{background:var(--on-dark);color:var(--green-dark)}
+.drawer :focus-visible{outline-color:var(--focus-ring-on-dark);outline-offset:-2px}
+.drawer-lang a[aria-current="true"]:focus-visible{outline-color:var(--green)}
 
 /* ===== Page hero (inner pages) ===== */
 .page-hero{background:var(--green-dark);color:var(--on-dark);padding:88px 0 80px;position:relative;overflow:hidden;isolation:isolate}
@@ -324,18 +347,9 @@ a.card:active h3{color:var(--green-dark)}
 /* ===== Responsive ===== */
 /* The full menu needs the whole container width (Portuguese labels are longer); below that it folds behind the button */
 @media (max-width:1179px){
-  .menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--line);gap:16px}
-  .menu.open{display:flex}
-  .burger{display:block}
-  .menu{max-height:calc(100vh - 76px);max-height:calc(100svh - 76px);overflow-y:auto;gap:0;padding:8px 24px 20px}
-  .menu a:not(.btn){display:block;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
-  .menu a:not(.btn)::after{display:none}
-  .menu .btn{margin-top:16px}
-  .lang{border-left:0;padding:16px 0 0;gap:8px}
-  .menu .lang a:not(.btn){display:inline-block;width:auto;border:1px solid var(--line);padding:10px 18px}
-  .menu .lang a[aria-current="true"]{border-color:var(--green)}
-  .burger{min-width:44px;min-height:44px;-webkit-tap-highlight-color:transparent;border-radius:var(--radius-element)}
-  body.menu-open{overflow:clip}
+  .menu{display:none}
+  .burger{display:block;min-width:44px;min-height:44px;-webkit-tap-highlight-color:transparent;border-radius:var(--radius-element)}
+  html.menu-open{overflow:hidden}
 }
 @media (max-width:960px){
   :root{--section-gap:88px}

@@ -8,6 +8,8 @@ colors:
   green-dark: "#08391D"     # dark bands: inner-page heroes, membership panel
   green-darker: "#0B2416"   # home hero, footer
   green-50: "#EEF4F1"       # row hover tint
+  green-200: "#C5D9CC"      # menu drawer, back layer
+  green-400: "#5E9073"      # menu drawer, middle layer
   red: "#A91B1F"            # primary action only, plus the flag stripe
   red-dark: "#8C1519"       # primary action pressed / hover
   ink: "#142019"            # headlines, body, rules that open a block
@@ -102,6 +104,7 @@ The home hero is the dot-matrix world map with animated shipping lanes running t
 - **Featured event:** the event's poster or name on a flat green panel beside the details, framed by an ink rule above and a hairline below. It has no shadow or blurred background.
 - **Membership panel:** a flat `green-dark` panel with the flag stripe on its left edge and the Hairline container-ship drawing on the right (hidden under 960px).
 
+- **Layered drawer (phones and tablets):** three flat panels slide in from the right, one behind another (`green-200`, `green-400`, `green-dark`), then the serif links appear one by one. The join button (outline) and the language toggle sit at the bottom. It closes with the cross, Escape, or a tap on the page behind.
 - **Buttons in general:** labels stay on one line, so keep them under about 28 characters. On phones, buttons that don't fit side by side stack.
 - **Focus ring:** always visible, 2px, following the element's own corners. Inside a clipping container it is drawn inwards.
 - **Row highlight:** the hover background reaches 12px past the text on both sides.
@@ -117,7 +120,7 @@ The home hero is the dot-matrix world map with animated shipping lanes running t
 - **Answer every tap:** links and buttons have a pressed state, and embedded forms and videos say they are loading.
 - **No dead ends:** articles end with related news, past events with the next one.
 - **People on phones:** the portrait sits beside the name.
-- The full header menu needs 1180px; below that it folds behind the menu button.
+- The full header menu needs 1180px; below that the menu button opens the layered drawer.
 
 ## Motion
 
