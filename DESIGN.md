@@ -104,7 +104,7 @@ The home hero is the dot-matrix world map with animated shipping lanes running t
 - **Featured event:** the event's poster or name on a flat green panel beside the details, framed by an ink rule above and a hairline below. It has no shadow or blurred background.
 - **Membership panel:** a flat `green-dark` panel with the flag stripe on its left edge and the Hairline container-ship drawing on the right (hidden under 960px).
 
-- **Layered drawer (phones and tablets):** three flat panels slide in from the right, one behind another (`green-200`, `green-400`, `green-dark`), then the serif links appear one by one. The join button (outline) and the language toggle sit at the bottom. It closes with the cross, Escape, or a tap on the page behind.
+- **Layered drawer (phones and tablets):** a `green-dark` panel with two edge strips (`green-200`, `green-400`) slides in from the right as one piece while the page dims. Nothing inside it animates separately. The join button (outline) and the language toggle sit at the bottom. It closes with the cross, Escape, or a tap on the page behind.
 - **Buttons in general:** labels stay on one line, so keep them under about 28 characters. On phones, buttons that don't fit side by side stack.
 - **Focus ring:** always visible, 2px, following the element's own corners. Inside a clipping container it is drawn inwards.
 - **Row highlight:** the hover background reaches 12px past the text on both sides.

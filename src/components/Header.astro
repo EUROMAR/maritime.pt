@@ -28,20 +28,18 @@ const langs = [{ code: 'en', tag: 'en', label: 'EN' }, { code: 'pt', tag: 'pt-PT
 {/* Phones and tablets: the layered drawer. A modal dialog, so the page behind it cannot be reached or read out while it is open */}
 <dialog class="drawer" id="drawer" aria-label={T.mainMenu}>
   <div class="drawer-scrim" data-close></div>
-  <div class="drawer-layer drawer-back"></div>
-  <div class="drawer-layer drawer-mid"></div>
-  <div class="drawer-layer drawer-panel">
+  <div class="drawer-slide"><div class="drawer-panel">
     <button class="drawer-close" type="button" autofocus aria-label={T.closeMenu} data-close>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20" /></svg>
     </button>
     <nav class="drawer-links" aria-label={T.mainMenu}>
-      {links.map((l, i) => <a href={l.href} aria-current={isCurrent(l)} class="drawer-item" style={`--i:${i}`}>{l.label}</a>)}
+      {links.map((l) => <a href={l.href} aria-current={isCurrent(l)}>{l.label}</a>)}
     </nav>
-    {button?.show !== false && button?.label && <a href={href(button.link, '/', lang)} class="btn btn-ghost drawer-item" style={`--i:${links.length}`}>{button.label}</a>}
-    <div class="drawer-lang drawer-item" role="group" aria-label={T.langLabel} style={`--i:${links.length + 1}`}>
+    {button?.show !== false && button?.label && <a href={href(button.link, '/', lang)} class="btn btn-ghost">{button.label}</a>}
+    <div class="drawer-lang" role="group" aria-label={T.langLabel}>
       {langs.map((x) => <a href={switchPath(Astro.url, x.code)} hreflang={x.tag} lang={x.tag} aria-current={lang === x.code ? 'true' : undefined}>{x.label}</a>)}
     </div>
-  </div>
+  </div></div>
 </dialog>
 <script>
   const burger = document.getElementById('burger');
@@ -60,7 +58,7 @@ const langs = [{ code: 'en', tag: 'en', label: 'EN' }, { code: 'pt', tag: 'pt-PT
       clearTimeout(timer);
       drawer.classList.remove('open');
       // The panels slide out before the dialog itself closes
-      if (slide && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setTimeout(() => drawer.close(), 420);
+      if (slide && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setTimeout(() => drawer.close(), 380);
       else drawer.close();
     };
     burger.addEventListener('click', open);
